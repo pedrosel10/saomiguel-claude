@@ -2937,10 +2937,19 @@ body {
     border-top: 1px solid var(--tema-linha);
   }
 
+  /* Empilhado, a engrenagem vira marca d'água: grande, centrada atrás do
+     texto e bem apagada, sem os rótulos de ângulo, para não brigar com a
+     citação. */
   .citacao__desenho {
-    right: -20%;
-    width: 80vw;
-    opacity: 0.55;
+    left: 50%;
+    right: auto;
+    width: max(130vw, 560px);
+    translate: -50% -50%;
+    opacity: 0.16;
+  }
+
+  .citacao__desenho .d-t {
+    display: none;
   }
 
   .barra__secoes {
