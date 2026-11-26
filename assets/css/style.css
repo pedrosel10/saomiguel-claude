@@ -3363,17 +3363,3 @@ body {
   white-space: nowrap;
 }
 
-/* Clientes ainda sem logo: o nome entra como marca tipográfica. */
-.faixa__marca {
-  font-family: var(--fonte-base);
-  font-size: 15px;
-  line-height: 1.15;
-  letter-spacing: 0.04em;
-  text-transform: uppercase;
-  text-align: center;
-  color: #fff;
-  opacity: 0.85;
-}
-@media (max-width: 760px) {
-  .faixa__marca { font-size: 12px; }
-}
