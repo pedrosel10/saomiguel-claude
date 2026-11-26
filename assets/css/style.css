@@ -2706,7 +2706,7 @@ body {
 
 .rodape__grade {
   display: grid;
-  grid-template-columns: 1.1fr 0.8fr 1.4fr 1fr;
+  grid-template-columns: 0.9fr 0.7fr 1fr 1.4fr 0.9fr;
   margin-top: var(--e-6);
   border-top: 1px solid var(--tema-linha-forte);
 }
@@ -3088,11 +3088,11 @@ body {
     grid-template-columns: repeat(2, minmax(0, 1fr));
   }
 
-  .rodape__bloco:nth-child(2) {
+  .rodape__bloco:nth-child(2n) {
     border-right: 0;
   }
 
-  .rodape__bloco:nth-child(3) {
+  .rodape__bloco:nth-child(2n + 1) {
     padding-left: 0;
   }
 
@@ -3613,4 +3613,259 @@ body {
 
 .compasso .compasso__marcas circle.esta-saindo {
   opacity: 0;
+}
+
+/* 9. Páginas de serviço ------------------------------------------------
+   Geradas por .claude/paginas/gerar.py. Reaproveitam régua, títulos,
+   botões, FAQ e o desenho do card do serviço na home. */
+.pagina-servico .barra {
+  position: fixed;
+}
+
+.pagina-servico__topo {
+  padding-top: calc(var(--altura-barra) + var(--e-6));
+  border-top: 0;
+}
+
+.trilha {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+  margin-bottom: var(--e-6);
+  font-family: var(--fonte-mono);
+  font-size: 11px;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  color: var(--tema-tinta-suave);
+}
+
+.trilha a {
+  text-decoration: none;
+}
+
+.trilha a:hover {
+  color: var(--tema-tinta);
+}
+
+.trilha [aria-current] {
+  color: var(--tema-tinta);
+}
+
+.pagina-servico__grade {
+  display: grid;
+  grid-template-columns: minmax(0, 7fr) minmax(0, 5fr);
+  gap: var(--e-7);
+  align-items: center;
+}
+
+.pagina-servico__categoria {
+  margin-bottom: var(--e-3);
+  font-family: var(--fonte-mono);
+  font-size: 11px;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  color: var(--tema-tinta-suave);
+}
+
+.pagina-servico__categoria span {
+  margin-right: 8px;
+  color: var(--tema-tinta);
+}
+
+.pagina-servico__texto .lead {
+  margin-top: var(--e-4);
+}
+
+.pagina-servico__desenho {
+  border: 1px solid var(--tema-linha);
+  padding: 28px 20px;
+}
+
+.pagina-servico__svg {
+  width: 100%;
+  height: auto;
+}
+
+.pagina-servico__corpo {
+  display: grid;
+  grid-template-columns: minmax(0, 7fr) minmax(0, 5fr);
+  gap: var(--e-7);
+}
+
+.pagina-servico__prosa p {
+  font-size: clamp(18px, 1.6vw, 22px);
+  line-height: 1.5;
+  letter-spacing: -0.01em;
+}
+
+.pagina-servico__prosa p + p {
+  margin-top: 1.1em;
+  color: var(--tema-tinta-suave);
+}
+
+.pagina-servico__subtitulo {
+  margin-bottom: 18px;
+  padding-bottom: 12px;
+  border-bottom: 1px solid var(--tema-linha-forte);
+  font-family: var(--fonte-mono);
+  font-size: 11px;
+  font-weight: 400;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  color: var(--tema-tinta-suave);
+}
+
+.pagina-servico__incluso .servico__itens li {
+  font-size: 15px;
+}
+
+.passos {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  margin-top: var(--e-6);
+  border-top: 1px solid var(--tema-linha-forte);
+}
+
+.passo {
+  padding: 24px 24px 8px 0;
+}
+
+.passo + .passo {
+  padding-left: 24px;
+  border-left: 1px solid var(--tema-linha);
+}
+
+.passo__numero {
+  font-family: var(--fonte-mono);
+  font-size: 11px;
+  color: var(--tema-acento);
+}
+
+.passo__titulo {
+  margin: 18px 0 10px;
+  font-size: 22px;
+  font-weight: 500;
+  letter-spacing: -0.02em;
+  text-transform: uppercase;
+}
+
+.passo__texto {
+  font-size: 15px;
+  line-height: 1.5;
+  color: var(--tema-tinta-suave);
+}
+
+.pagina-servico__faq {
+  display: grid;
+  grid-template-columns: minmax(0, 5fr) minmax(0, 7fr);
+  gap: var(--e-7);
+  align-items: start;
+}
+
+.pagina-servico__fim {
+  display: grid;
+  grid-template-columns: minmax(0, 7fr) minmax(0, 5fr);
+  gap: var(--e-7);
+  align-items: end;
+}
+
+.pagina-servico__fim .contato__acoes {
+  margin-top: var(--e-5);
+}
+
+.outros {
+  border-top: 1px solid var(--tema-linha-forte);
+}
+
+.outro {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 16px 0;
+  border-bottom: 1px solid var(--tema-linha);
+  font-size: 18px;
+  text-decoration: none;
+  transition: padding 0.4s var(--curva-entrada);
+}
+
+.outro__seta {
+  font-family: var(--fonte-mono);
+  font-size: 13px;
+  color: var(--tema-tinta-suave);
+}
+
+@media (hover: hover) and (pointer: fine) {
+  .outro:hover {
+    padding-left: 10px;
+  }
+}
+
+@media (max-width: 1100px) {
+  .pagina-servico__grade,
+  .pagina-servico__corpo,
+  .pagina-servico__faq,
+  .pagina-servico__fim {
+    grid-template-columns: minmax(0, 1fr);
+    gap: var(--e-6);
+  }
+
+  .pagina-servico__desenho {
+    width: min(100%, 520px);
+  }
+
+  .passos {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .passo:nth-child(3) {
+    padding-left: 0;
+    border-left: 0;
+  }
+
+  .passo:nth-child(n + 3) {
+    border-top: 1px solid var(--tema-linha);
+  }
+}
+
+@media (max-width: 720px) {
+  .pagina-servico__topo {
+    padding-top: calc(var(--altura-barra) + var(--e-4));
+  }
+
+  .passos {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .passo,
+  .passo + .passo {
+    padding: 20px 0 16px;
+    border-left: 0;
+  }
+
+  .passo + .passo {
+    border-top: 1px solid var(--tema-linha);
+  }
+
+  .passo__titulo {
+    margin-top: 10px;
+    font-size: 19px;
+  }
+}
+
+/* Título do card leva à página do serviço; o card inteiro fica clicável. */
+.servico__link {
+  text-decoration: none;
+}
+
+.servico__link::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: 1;
+}
+
+@media (hover: hover) and (pointer: fine) {
+  .servico:has(.servico__link:hover) .servico__titulo {
+    color: var(--tema-acento);
+  }
 }
