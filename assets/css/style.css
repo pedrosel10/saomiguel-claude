@@ -90,6 +90,29 @@
   --tema-fundo: var(--cor-fundo);
 }
 
+/* Tokens de tema registrados como cor, para poderem transicionar. */
+@property --tema-fundo { syntax: '<color>'; inherits: true; initial-value: transparent; }
+@property --tema-tinta { syntax: '<color>'; inherits: true; initial-value: transparent; }
+@property --tema-tinta-suave { syntax: '<color>'; inherits: true; initial-value: transparent; }
+@property --tema-tinta-fraca { syntax: '<color>'; inherits: true; initial-value: transparent; }
+@property --tema-linha { syntax: '<color>'; inherits: true; initial-value: transparent; }
+@property --tema-linha-forte { syntax: '<color>'; inherits: true; initial-value: transparent; }
+@property --tema-acento { syntax: '<color>'; inherits: true; initial-value: transparent; }
+@property --tinta-desenho { syntax: '<color>'; inherits: true; initial-value: transparent; }
+@property --tema-botao { syntax: '<color>'; inherits: true; initial-value: transparent; }
+
+/* Texto só para leitores de tela e buscadores: fica fora da vista, mas no
+   documento. */
+.visualmente-oculto {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  margin: -1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+}
+
 /* 2. Reset --------------------------------------------------- */
 *, *::before, *::after { box-sizing: border-box; }
 body, h1, h2, h3, p, figure, blockquote, ul, ol, dl, dd { margin: 0; padding: 0; }
@@ -101,7 +124,19 @@ a { color: inherit; }
 /* A cor de fundo fica na raiz, e não nas seções: é ela que transiciona. */
 :root {
   background-color: var(--tema-fundo);
-  transition: background-color 0.8s var(--curva-cor);
+  /* Quem transiciona são os próprios tokens (registrados abaixo): fundo,
+     desenhos e textos leem o mesmo valor a cada quadro e mudam juntos, sem
+     a borda que aparecia quando cada um tinha a própria transição. */
+  transition:
+    --tema-fundo 0.8s var(--curva-cor),
+    --tema-tinta 0.8s var(--curva-cor),
+    --tema-tinta-suave 0.8s var(--curva-cor),
+    --tema-tinta-fraca 0.8s var(--curva-cor),
+    --tema-linha 0.8s var(--curva-cor),
+    --tema-linha-forte 0.8s var(--curva-cor),
+    --tema-acento 0.8s var(--curva-cor),
+    --tinta-desenho 0.8s var(--curva-cor),
+    --tema-botao 0.8s var(--curva-cor);
   /* Vale para âncora, foco por teclado e busca na página. A rodinha do mouse
      não passa por aqui: essa é suavizada no script. */
   scroll-behavior: smooth;
@@ -850,8 +885,8 @@ body {
 .hero__vazio       { animation: heroRisca 1.1s var(--curva) 1.62s both; }
 .hero__vazio--local { animation-delay: 1.80s; }
 .hero__rotulo      { animation: heroSobe 1.1s var(--curva-entrada) 2.12s both; }
-.hero__linha:nth-child(1) > span { animation: heroLinhaDesce 1.3s var(--curva-entrada) 2.20s both; }
-.hero__linha:nth-child(2) > span { animation: heroLinhaDesce 1.3s var(--curva-entrada) 2.32s both; }
+.hero__linha:nth-child(2) > span { animation: heroLinhaDesce 1.3s var(--curva-entrada) 2.20s both; }
+.hero__linha:nth-child(3) > span { animation: heroLinhaDesce 1.3s var(--curva-entrada) 2.32s both; }
 .hero__acao-rotulo { animation: heroSobe 1.1s var(--curva-entrada) 2.44s both; }
 .hero__descricao   { animation: heroSobe 1.2s var(--curva-entrada) 2.50s both; }
 .site-header__logo { animation: heroSobe 1.1s var(--curva-entrada) 2.60s both; }
@@ -924,7 +959,6 @@ body {
 .mira-cad__leitura,
 .faq__numero,
 .contato__dados dt,
-.contato__mapa figcaption,
 .barra__secoes,
 .rodape__rotulo,
 .rodape__base {
@@ -1049,7 +1083,6 @@ body {
   font-size: 10px;
   white-space: nowrap;
   background: var(--tema-fundo);
-  transition: background-color 0.8s var(--curva-cor);
 }
 
 .cota--h {
@@ -1218,6 +1251,7 @@ body {
 }
 
 .faixa__janela {
+  display: flex;
   overflow: hidden;
   border-left: 1px solid var(--tema-linha);
   mask-image: linear-gradient(to right, transparent, #000 6%, #000 94%, transparent);
@@ -1295,7 +1329,36 @@ body {
   align-self: stretch;
   display: flex;
   flex-direction: column;
-  padding: 22px 0 0 22px;
+  position: relative;
+  padding: 22px 0 64px;
+}
+
+/* Cota de baixo: o mesmo fio da de cima, com a assinatura no meio. */
+.cota--base {
+  bottom: 30px;
+  left: 0;
+  right: 0;
+  height: 1px;
+  margin: 0;
+  background: var(--tema-linha-forte);
+}
+
+.cota--base::before { left: -4px; }
+.cota--base::after  { right: -4px; }
+
+.cota--base span {
+  top: 0;
+  left: 50%;
+  padding-inline: 14px;
+  translate: -50% -50%;
+  line-height: 0;
+}
+
+.cota--base img {
+  width: auto;
+  height: 52px;
+  filter: brightness(0);
+  opacity: 0.8;
 }
 
 .sobre__moldura {
@@ -1397,7 +1460,7 @@ body {
 .carimbo__campos {
   flex: 1;
   display: grid;
-  grid-template-columns: repeat(3, minmax(0, 1fr));
+  grid-template-columns: repeat(2, minmax(0, 1fr));
   grid-auto-rows: 1fr;
 }
 
@@ -2089,6 +2152,11 @@ body {
   transition: filter 0.5s var(--curva-entrada);
 }
 
+/* Em tela de toque não há hover: a miniatura fica sempre colorida. */
+@media (hover: none), (pointer: coarse) {
+  .obra__foto { filter: none; }
+}
+
 @media (hover: hover) and (pointer: fine) {
   .obra:hover {
     background: color-mix(in srgb, var(--tema-tinta) 3%, transparent);
@@ -2415,7 +2483,6 @@ body {
   color: var(--tema-fundo);
   -webkit-text-stroke: 2.6px var(--tema-tinta);
   paint-order: stroke fill;
-  transition: color 0.8s var(--curva-cor);
 }
 
 /* O quadradinho azul das pranchas, separando as palavras. */
@@ -2436,7 +2503,7 @@ body {
   display: grid;
   grid-template-columns: minmax(0, 7fr) minmax(0, 5fr);
   gap: var(--e-7);
-  align-items: center;
+  align-items: stretch;
 }
 
 .titulo--grande {
@@ -2491,14 +2558,114 @@ body {
   background-size: 100% 1px;
 }
 
-.contato__mapa {
-  --d-t: 9px;
+/* Sede: faixa larga, com a mesma cota e as marcas de corte das outras
+   fotos. --p (0 a 1) vem da rolagem e move a foto dentro da moldura. */
+.sede {
+  display: flex;
+  flex-direction: column;
+  padding-top: 22px;
 }
 
-.contato__mapa figcaption {
-  margin-top: 12px;
-  text-align: center;
+/* No desktop a foto acompanha a altura do bloco de texto ao lado. */
+.sede__moldura {
+  position: relative;
+  flex: 1;
+  display: flex;
+}
+
+.sede__foto {
+  position: relative;
+  flex: 1;
+  min-height: 420px;
+  overflow: hidden;
+  background: rgb(0 0 0 / 0.15);
+}
+
+.sede__foto img {
+  position: absolute;
+  inset: -20% 0;
+  width: 100%;
+  height: 140%;
+  object-fit: cover;
+  object-position: 72% 55%;
+  translate: 0 calc((0.5 - var(--p, 0.5)) * 27%);
+  filter: grayscale(1) contrast(1.05);
+  scale: 1.08;
+  transition: filter 1.6s var(--curva-entrada) 0.5s, scale 2.2s var(--curva-entrada);
+}
+
+.sede.esta-visivel .sede__foto img {
+  filter: none;
+  scale: 1;
+}
+
+/* Cortina: a moldura abre de baixo para cima quando a figura entra. */
+.pronto-para-revelar .sede__foto {
+  clip-path: inset(100% 0 0 0);
+  transition: clip-path 1.4s var(--curva-entrada);
+}
+
+.pronto-para-revelar .sede.esta-visivel .sede__foto {
+  clip-path: inset(0);
+}
+
+.sede__legenda {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto;
+  align-items: center;
+  gap: var(--e-4);
+  padding-top: 16px;
+  margin-top: 14px;
+  border-top: 1px solid var(--tema-linha-forte);
+  font-size: 15px;
+  line-height: 1.5;
+}
+
+.sede__nota,
+.sede__rota {
+  font-family: var(--fonte-mono);
+  font-size: 11px;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+}
+
+.sede__nota {
   color: var(--tema-tinta-suave);
+}
+
+.sede__rota {
+  color: var(--tema-tinta);
+  text-decoration: none;
+  padding-block: 8px;
+  margin-block: -8px;
+  background: linear-gradient(currentColor, currentColor) 0 calc(100% - 6px) / 0 1px no-repeat;
+  transition: background-size 0.4s var(--curva);
+}
+
+.sede__rota:hover {
+  background-size: 100% 1px;
+}
+
+/* Empilhado, a foto volta a ter proporção própria. */
+@media (max-width: 1100px) {
+  .sede__foto {
+    flex: none;
+    width: 100%;
+    min-height: 0;
+    aspect-ratio: 4 / 5;
+  }
+}
+
+/* No celular a foto já nasce colorida. */
+@media (max-width: 720px) {
+  .sede__foto img {
+    filter: none;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .sede__foto img { translate: none; transition: none; }
+  .pronto-para-revelar .sede__foto { clip-path: none; transition: none; }
 }
 
 /* 6.11 Rodapé -------------------------------------------------------- */
@@ -2700,7 +2867,7 @@ body {
   }
 
   .hero__local-coordenadas {
-    color: rgb(255 255 255 / 0.65);
+    display: none;
   }
 
   .hero__conteudo {
@@ -2917,10 +3084,6 @@ body {
     width: min(100%, 460px);
   }
 
-  .contato__mapa {
-    width: min(100%, 420px);
-  }
-
   .rodape__grade {
     grid-template-columns: repeat(2, minmax(0, 1fr));
   }
@@ -3051,6 +3214,13 @@ body {
     height: 18px;
   }
 
+  /* A barra enche da esquerda para a direita conforme a etapa passa. */
+  .etapa .etapa__barra,
+  .etapa.esta-ativa .etapa__barra,
+  .etapa.esta-feita .etapa__barra {
+    background: linear-gradient(to right, var(--tema-acento) calc(var(--enchido, 0) * 100%), transparent 0);
+  }
+
   .cronograma__avanco {
     display: none;
   }
@@ -3064,12 +3234,23 @@ body {
     grid-template-areas:
       "indice nome foto"
       "indice cidade foto";
-    gap: 2px 14px;
-    padding-block: 16px;
+    grid-template-rows: 1fr auto auto 1fr;
+    grid-template-areas:
+      "indice . foto"
+      "indice nome foto"
+      "indice cidade foto"
+      "indice . foto";
+    gap: 0 14px;
+    padding-block: 14px;
     align-items: start;
   }
 
-  .obra__indice { grid-area: indice; padding-top: 4px; }
+  .obra__cidade { margin-top: 4px; }
+
+  /* No celular a miniatura fica sempre colorida. */
+  .obra__foto { filter: none; }
+
+  .obra__indice { grid-area: indice; align-self: center; }
   .obra__nome   { grid-area: nome; }
   .obra__cidade { grid-area: cidade; }
 
@@ -3180,6 +3361,7 @@ body {
 .d-marca  { stroke: var(--tinta-desenho); stroke-width: 1.1; }
 .d-a      { stroke: var(--tema-acento); stroke-width: 1.25; }
 .d-a--fino { stroke-width: 0.6; }
+.d-a--forte { stroke-width: 2; }
 .d-c      { stroke: var(--tinta-desenho); stroke-width: 0.6; --op: 0.55; opacity: var(--op); }
 .d-o      { stroke: var(--tinta-desenho); stroke-width: 0.75; stroke-dasharray: 2.5 2.5; --op: 0.45; opacity: var(--op); }
 .d-e      { stroke: var(--tinta-desenho); stroke-width: 0.7; stroke-dasharray: 9 3 1.5 3; --op: 0.5; opacity: var(--op); }
@@ -3363,3 +3545,72 @@ body {
   white-space: nowrap;
 }
 
+
+/* Desktop: a pista é mais alta que o cronograma; ele fica preso no meio da
+   tela enquanto a rolagem percorre as etapas, e depois segue. A altura da
+   pista e o topo do pino vêm do JS (--pista, --pino). */
+@media (min-width: 721px) and (prefers-reduced-motion: no-preference) {
+  .cronograma__pista.esta-presa {
+    height: var(--pista);
+  }
+
+  .cronograma__pista.esta-presa .cronograma {
+    position: sticky;
+    top: var(--pino);
+  }
+}
+
+/* O esboço a lápis já traz as próprias linhas de construção. */
+.vitrine__anotacoes { display: none; }
+
+/* Dobra com a altura da tela no desktop. O que é de cima (grade, índice,
+   casas vazias) segue preso ao topo; o que é de baixo (título, descrição,
+   assinatura, responsável, retrato) segue preso ao pé, acima da régua, que
+   agora mora dentro da dobra. Em telas baixas a grade encolhe para o título
+   não encostar nela. */
+.hero__escala { display: none; }
+
+@media (min-width: 1200px) {
+  .hero {
+    --pe: 18px;
+    --quadrado: clamp(170px, calc((100svh / var(--k, 1) - 400px) / 2), 230px);
+    --passo: calc(var(--quadrado) + var(--vao));
+    height: calc(100svh / var(--k, 1));
+    min-height: 720px;
+    zoom: var(--k, 1);
+  }
+
+  .hero__escala {
+    display: block;
+    position: absolute;
+    z-index: 2;
+    left: 0;
+    right: 0;
+    bottom: 0;
+  }
+
+  .faixa__escala { display: none; }
+
+  /* A logo fica fora da dobra, mas acompanha a mesma escala. */
+  .site-header { zoom: var(--k, 1); }
+
+  .hero__retrato      { bottom: var(--pe); width: min(800px, calc((100svh / var(--k, 1) - 160px) * 1.064)); }
+  .hero__conteudo     { bottom: calc(178px + var(--pe)); }
+  .hero__assinatura   { bottom: calc(74px + var(--pe)); }
+  .hero__responsavel  { bottom: calc(40px + var(--pe)); }
+}
+
+/* Compasso do card "Próximo passo": desenhado quadro a quadro pelo JS. Os
+   círculos já traçados ficam como marcação tracejada e somem aos poucos. */
+.compasso .compasso__marcas circle {
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 0.8;
+  stroke-dasharray: 3 4;
+  opacity: 0.5;
+  transition: opacity 1.2s;
+}
+
+.compasso .compasso__marcas circle.esta-saindo {
+  opacity: 0;
+}

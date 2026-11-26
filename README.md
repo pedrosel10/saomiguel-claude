@@ -28,7 +28,7 @@ checkout do repositório na pasta de destino — ele não executa receitas de
 deploy (`.cpanel.yml` não tem efeito ali). Por isso os arquivos ficam na raiz
 do repositório, e não numa subpasta `public/`.
 
-O site responde em `https://saomiguelengenharia.com.br/sm-claude/`.
+O site responde na raiz do domínio: `https://saomiguelengenharia.com.br/`.
 
 ### A cada alteração
 
@@ -50,8 +50,8 @@ python3 -m http.server 8000
 
 ## Observações
 
-- Todos os caminhos no HTML são **relativos** (`assets/css/style.css`), porque
-  o site roda em subpasta (`/sm-claude/`). Não use caminhos começando com `/`.
+- Todos os caminhos no HTML são **relativos** (`assets/css/style.css`). Mantenha
+  assim: o site funciona tanto na raiz quanto em subpasta.
 - O `.htaccess` bloqueia dotfiles, `.md` e `.yml`: como a raiz do repositório é
   a raiz do site, sem isso o README e as configs ficariam públicos.
 - O deploy **copia por cima**; arquivos removidos do repo continuam no servidor

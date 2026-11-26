@@ -6,23 +6,21 @@
   <title>São Miguel Engenharia | Projetos, PPCI e Obras em Canela e Gramado - RS</title>
   <meta name="description" content="Projetos arquitetônicos, projetos complementares, PPCI e regularização de imóvel em Canela, Gramado e Serra Gaúcha. 18 anos de experiência e mais de 1.000 clientes atendidos.">
 
-  <!-- ATENÇÃO: os endereços abaixo são absolutos porque os robôs de prévia
-       (Facebook, WhatsApp, LinkedIn) não resolvem caminho relativo. Hoje o site
-       está em /sm-claude/; ao mudar para a raiz do domínio, trocar as cinco
-       ocorrências de https://saomiguelengenharia.com.br/sm-claude/ aqui e no
-       bloco de dados estruturados no fim da página. -->
-  <link rel="canonical" href="https://saomiguelengenharia.com.br/sm-claude/">
+  <!-- Os endereços abaixo são absolutos porque os robôs de prévia
+       (Facebook, WhatsApp, LinkedIn) não resolvem caminho relativo. Se o
+       domínio mudar, trocar aqui e no bloco de dados estruturados no fim. -->
+  <link rel="canonical" href="https://saomiguelengenharia.com.br/">
 
   <!-- Open Graph -->
   <meta property="og:type" content="website">
   <meta property="og:site_name" content="São Miguel Engenharia">
   <meta property="og:locale" content="pt_BR">
-  <meta property="og:url" content="https://saomiguelengenharia.com.br/sm-claude/">
+  <meta property="og:url" content="https://saomiguelengenharia.com.br/">
   <meta property="og:title" content="São Miguel Engenharia | Projetos, PPCI e Obras em Canela e Gramado">
   <meta property="og:description" content="Projetos arquitetônicos, projetos complementares, PPCI e regularização de imóvel em Canela, Gramado e Serra Gaúcha. 18 anos de experiência e mais de 1.000 clientes atendidos.">
   <!-- JPG, e não o WebP: a prévia do WhatsApp nem sempre lê WebP, e é por lá
        que este público compartilha. -->
-  <meta property="og:image" content="https://saomiguelengenharia.com.br/sm-claude/assets/img/og.jpg">
+  <meta property="og:image" content="https://saomiguelengenharia.com.br/assets/img/og.jpg">
   <meta property="og:image:width" content="1214">
   <meta property="og:image:height" content="675">
   <meta property="og:image:type" content="image/jpeg">
@@ -31,7 +29,7 @@
   <meta name="twitter:card" content="summary_large_image">
   <meta name="twitter:title" content="São Miguel Engenharia | Projetos, PPCI e Obras em Canela e Gramado">
   <meta name="twitter:description" content="Projetos arquitetônicos, projetos complementares, PPCI e regularização de imóvel em Canela, Gramado e Serra Gaúcha.">
-  <meta name="twitter:image" content="https://saomiguelengenharia.com.br/sm-claude/assets/img/og.jpg">
+  <meta name="twitter:image" content="https://saomiguelengenharia.com.br/assets/img/og.jpg">
 
   <link rel="icon" href="assets/img/favicon.png" type="image/png">
   <link rel="apple-touch-icon" href="assets/img/favicon.png">
@@ -41,7 +39,8 @@
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500&family=Instrument+Sans:wght@400;500;700&display=swap">
 
-  <link rel="stylesheet" href="assets/css/style.css?v=83">
+  <link rel="preload" as="image" href="assets/img/imagem-quadrados.webp" fetchpriority="high">
+  <link rel="stylesheet" href="assets/css/style.css?v=113">
 </head>
 <body id="topo">
 
@@ -111,7 +110,7 @@
       <span class="hero__vazio hero__vazio--numeros" aria-hidden="true"></span>
       <span class="hero__vazio hero__vazio--local" aria-hidden="true"></span>
 
-      <img class="hero__retrato" src="assets/img/rodrigo.webp" alt="Rodrigo" width="728" height="684">
+      <img class="hero__retrato" src="assets/img/rodrigo.webp" alt="Eng.º Rodrigo Selestrim, responsável técnico da São Miguel Engenharia" width="728" height="684" fetchpriority="high">
 
       <!-- Índice de pranchas, na margem livre sob a logo. -->
       <nav class="hero__indice container" aria-label="Índice da página">
@@ -125,8 +124,6 @@
           <li><a href="#contato"><span>06</span>Contato</a></li>
         </ol>
       </nav>
-
-      <p class="hero__folha container" aria-hidden="true"><span>Prancha 00/06</span></p>
 
       <dl class="hero__numeros">
         <div class="hero__numero">
@@ -157,7 +154,7 @@
           <p class="hero__rotulo" aria-hidden="true"><span>/ 00</span> São Miguel Engenharia</p>
           <!-- Cada linha tem a própria máscara: o texto desce por dentro dela
                na entrada. -->
-          <h1 class="hero__titulo"><span class="hero__linha"><span>Engenharia</span></span><span class="hero__linha"><span>&amp; Construção</span></span></h1>
+          <h1 class="hero__titulo"><span class="visualmente-oculto">São Miguel Engenharia: </span><span class="hero__linha"><span>Engenharia</span></span><span class="hero__linha"><span>&amp; Construção</span></span><span class="visualmente-oculto"> em Canela e Gramado - RS</span></h1>
         </div>
         <div class="hero__acao">
           <p class="hero__acao-rotulo" aria-hidden="true"><span>/ 01</span> Escopo</p>
@@ -202,13 +199,16 @@
 
       <!-- Convite para rolar, como as anotações verticais das referências. -->
       <p class="hero__rolar container" aria-hidden="true"><span>Role para ver</span></p>
+
+      <!-- No desktop a régua de medida fecha a dobra, dentro da altura da tela. -->
+      <div class="escala hero__escala" aria-hidden="true"></div>
     </section>
 
     <!-- Faixa de clientes ---------------------------------------- -->
     <section class="faixa" data-tema="azul" aria-label="Clientes atendidos">
-      <div class="escala" aria-hidden="true"></div>
+      <div class="escala faixa__escala" aria-hidden="true"></div>
       <div class="container faixa__grade">
-        <p class="faixa__rotulo">Clientes<br>atendidos <span>[13]</span></p>
+        <p class="faixa__rotulo">Clientes<br>atendidos</p>
         <div class="faixa__janela">
           <div class="faixa__trilho">
           <ul class="faixa__lista">
@@ -254,7 +254,6 @@
           <span class="regua__rotulo">Sobre nós</span>
           <span class="regua__linha" aria-hidden="true"></span>
           <span class="regua__nota">29°21′S · 50°49′W</span>
-          <span class="regua__folha">Prancha 01/06</span>
         </div>
 
         <div class="sobre__grade">
@@ -268,16 +267,14 @@
                  largura, a da esquerda a altura. -->
             <div class="sobre__moldura">
               <span class="cota cota--h" aria-hidden="true"><span>Responsável técnico</span></span>
-              <span class="cota cota--v" aria-hidden="true"><span>Canela · RS</span></span>
               <div class="sobre__foto">
                 <img src="assets/img/foto.webp" loading="lazy" width="825" height="1102"
                      alt="Rodrigo Selestrim, responsável técnico da São Miguel Engenharia, em obra em Canela">
                 <span class="mira" aria-hidden="true"></span>
               </div>
             </div>
-            <figcaption class="sobre__legenda">
-              <span>Fig. 01</span>
-              Projeto, engenharia e obra sob uma só responsabilidade técnica
+            <figcaption class="cota cota--base">
+              <span><img src="assets/img/assinatura-rodrigo-selestrim.svg" alt="Rodrigo Selestrim" width="133" height="85" loading="lazy"></span>
             </figcaption>
           </figure>
 
@@ -310,7 +307,6 @@
               <div class="carimbo__campo carimbo__campo--largo"><dt>Escopo hoje</dt><dd>Projetos arquitetônicos, complementares de engenharia, regularização e obras</dd></div>
               <div class="carimbo__campo"><dt>Resp. técnico</dt><dd>Eng.º Rodrigo Selestrim</dd></div>
               <div class="carimbo__campo"><dt>CREA</dt><dd>RS269910</dd></div>
-              <div class="carimbo__campo"><dt>Folha</dt><dd>01/06</dd></div>
             </dl>
           </div>
 
@@ -344,7 +340,6 @@
           <span class="regua__rotulo">Serviços</span>
           <span class="regua__linha" aria-hidden="true"></span>
           <span class="regua__nota">Sete frentes técnicas</span>
-          <span class="regua__folha">Prancha 02/06</span>
         </div>
 
         <div class="secao__topo">
@@ -965,17 +960,17 @@
           <li class="servico servico--chamada" data-revelar>
             <p class="servico__topo"><span class="servico__categoria">Próximo passo</span><span class="servico__indice">[08]</span></p>
             <div class="servico__desenho" data-desenho>
-              <svg viewBox="0 0 280 200" aria-hidden="true" focusable="false">
-<g transform="translate(20 0)">
-              <path class="d-o" d="M118 6 V22"/>
-              <circle class="d-v" pathLength="1" style="--i:0" cx="118" cy="22" r="6"/>
-              <path class="d-v" pathLength="1" style="--i:1" d="M115 27 L82 122"/>
-              <path class="d-v" pathLength="1" style="--i:2" d="M121 27 L168 112"/>
-              <path class="d-a" pathLength="1" style="--i:3" d="M168 112 A86.6 86.6 0 0 1 131.2 193.2"/>
-              <path class="d-c" d="M82 122 L168 112"/>
-              <circle class="d-ponto" cx="82" cy="122" r="2"/>
-              <text class="d-t" x="125" y="117" dy="-6" text-anchor="middle" transform="rotate(-6.6 125 117)">R = seu projeto</text>
-</g>
+              <svg class="compasso" viewBox="0 0 280 200" aria-hidden="true" focusable="false">
+              <path class="d-e" d="M50 104 H230 M140 14 V194"/>
+              <g class="compasso__marcas"></g>
+              <path class="d-a d-a--forte compasso__traco" d=""/>
+              <path class="d-c compasso__raio" d=""/>
+              <path class="d-v compasso__perna" d=""/>
+              <path class="d-a compasso__grafite" d=""/>
+              <path class="d-v compasso__cabo" d=""/>
+              <circle class="d-v compasso__eixo" cx="140" cy="104" r="5.5"/>
+              <circle class="d-ponto" cx="140" cy="104" r="2.4"/>
+              <text class="d-t compasso__leitura" x="140" y="200" text-anchor="middle">R = seu projeto</text>
               </svg>
             </div>
             <h3 class="servico__titulo">Não sabe por onde começar?</h3>
@@ -1016,42 +1011,7 @@
     <section class="vitrine" data-tema="preto" aria-labelledby="vitrine-titulo">
       <div class="vitrine__palco">
         <div class="vitrine__quadro" data-desenho>
-          <img class="vitrine__img" src="assets/img/imagem-quadrados-planta.webp" alt="" width="1874" height="1051" loading="lazy">
-          <svg class="vitrine__anotacoes" viewBox="0 0 1874 1051" aria-hidden="true" focusable="false">
-              <path class="v-eixo" d="M281 156 V1040"/>
-              <circle class="v-bolha" pathLength="1" style="--i:0" cx="281" cy="128" r="22"/>
-              <text class="v-texto v-texto--bolha" x="281" y="135" text-anchor="middle">A</text>
-              <path class="v-eixo" d="M740 156 V1040"/>
-              <circle class="v-bolha" pathLength="1" style="--i:1" cx="740" cy="128" r="22"/>
-              <text class="v-texto v-texto--bolha" x="740" y="135" text-anchor="middle">B</text>
-              <path class="v-eixo" d="M1157 156 V1040"/>
-              <circle class="v-bolha" pathLength="1" style="--i:2" cx="1157" cy="128" r="22"/>
-              <text class="v-texto v-texto--bolha" x="1157" y="135" text-anchor="middle">C</text>
-              <path class="v-eixo" d="M1430 156 V1040"/>
-              <circle class="v-bolha" pathLength="1" style="--i:3" cx="1430" cy="128" r="22"/>
-              <text class="v-texto v-texto--bolha" x="1430" y="135" text-anchor="middle">D</text>
-              <path class="v-chamada" d="M281 990 V1030 M1430 990 V1030"/>
-              <path class="v-traco" pathLength="1" style="--i:4" d="M281 1018 H1430"/>
-              <path class="v-traco" d="M271 1028 L291 1008 M1420 1028 L1440 1008"/>
-              <text class="v-texto" x="855" y="1006" text-anchor="middle">18,40</text>
-              <path class="v-chamada" d="M1440 984 H1512 M1075 187 H1512"/>
-              <path class="v-traco" pathLength="1" style="--i:5" d="M1500 187 V984"/>
-              <path class="v-traco" d="M1490 197 L1510 177 M1490 994 L1510 974"/>
-              <text class="v-texto" x="1486" y="585" text-anchor="middle" transform="rotate(-90 1486 585)">8,60</text>
-              <path class="v-chamada" d="M1552 984 H1680"/>
-              <path class="v-nivel" d="M1560 984 l-11 -16 h22 Z"/>
-              <text class="v-texto v-texto--nivel" x="1578" y="976" text-anchor="start">±0,00</text>
-              <path class="v-chamada" d="M1552 617 H1680"/>
-              <path class="v-nivel" d="M1560 617 l-11 -16 h22 Z"/>
-              <text class="v-texto v-texto--nivel" x="1578" y="609" text-anchor="start">+3,10</text>
-              <path class="v-chamada" d="M1552 430 H1680"/>
-              <path class="v-nivel" d="M1560 430 l-11 -16 h22 Z"/>
-              <text class="v-texto v-texto--nivel" x="1578" y="422" text-anchor="start">+5,80</text>
-              <g class="v-carimbo"><rect x="330" y="166" width="360" height="104"/><path d="M330 208 H690 M510 208 V270"/></g>
-              <text class="v-texto v-texto--carimbo" x="346" y="194" text-anchor="start">Fachada principal</text>
-              <text class="v-texto v-texto--miudo" x="346" y="238" text-anchor="start">Esc. 1:100</text>
-              <text class="v-texto v-texto--miudo" x="526" y="238" text-anchor="start">Prancha 03/06</text>
-          </svg>
+          <img class="vitrine__img" src="assets/img/imagem-sketch.webp" alt="" width="1874" height="1051" loading="lazy">
         </div>
 
         <div class="vitrine__obra">
@@ -1082,7 +1042,6 @@
           <span class="regua__rotulo">Processo</span>
           <span class="regua__linha" aria-hidden="true"></span>
           <span class="regua__nota">Cronograma-tipo</span>
-          <span class="regua__folha">Prancha 03/06</span>
         </div>
 
         <div class="secao__topo">
@@ -1101,6 +1060,7 @@
 
         <!-- Cronograma: a régua de "avanço" anda com a rolagem e acende a
              etapa que ela está cruzando. -->
+        <div class="cronograma__pista">
         <div class="cronograma" data-revelar>
           <!-- A obra que acompanha o cronograma: cada fase do desenho acende
                quando a régua de avanço entra no trecho dela. -->
@@ -1404,6 +1364,7 @@
           </div>
           </div>
         </div>
+        </div>
       </div>
     </section>
 
@@ -1415,7 +1376,6 @@
           <span class="regua__rotulo">Clientes</span>
           <span class="regua__linha" aria-hidden="true"></span>
           <span class="regua__nota">Clientes atendidos</span>
-          <span class="regua__folha">Prancha 04/06</span>
         </div>
 
         <div class="secao__topo">
@@ -1612,7 +1572,6 @@
           <span class="regua__indice">Det. 01</span>
           <span class="regua__rotulo">Engrenagem São Miguel</span>
           <span class="regua__linha" aria-hidden="true"></span>
-          <span class="regua__folha">Esc. 1:1</span>
         </div>
 
         <blockquote class="citacao__texto" data-revelar-palavras>
@@ -1643,7 +1602,6 @@
           <span class="regua__rotulo">FAQ</span>
           <span class="regua__linha" aria-hidden="true"></span>
           <span class="regua__nota">Perguntas frequentes</span>
-          <span class="regua__folha">Prancha 05/06</span>
         </div>
 
         <div class="faq__grade">
@@ -1979,7 +1937,6 @@
           <span class="regua__rotulo">Contato</span>
           <span class="regua__linha" aria-hidden="true"></span>
           <span class="regua__nota">Sede em Canela - RS</span>
-          <span class="regua__folha">Prancha 06/06</span>
         </div>
 
         <div class="contato__grade">
@@ -2055,31 +2012,22 @@
             </dl>
           </div>
 
-          <figure class="contato__mapa" data-desenho>
-            <svg viewBox="0 0 420 420" aria-hidden="true" focusable="false">
-            <path class="d-e" d="M0 210 H420 M210 0 V420"/>
-            <circle class="d-c" pathLength="1" style="--i:0" cx="210" cy="210" r="44"/>
-            <circle class="d-c" pathLength="1" style="--i:1" cx="210" cy="210" r="96"/>
-            <circle class="d-c" pathLength="1" style="--i:2" cx="210" cy="210" r="148"/>
-            <circle class="d-v d-v--fino" pathLength="1" style="--i:3" cx="210" cy="210" r="200"/>
-            <path id="anel-serra" fill="none" d="M62 210 A148 148 0 0 1 358 210"/>
-            <text class="d-t" dy="-5"><textPath href="#anel-serra" startOffset="50%" text-anchor="middle">Serra Gaúcha</textPath></text>
-            <path id="anel-rs" fill="none" d="M10 210 A200 200 0 0 1 410 210"/>
-            <text class="d-t" dy="-5"><textPath href="#anel-rs" startOffset="50%" text-anchor="middle">Rio Grande do Sul</textPath></text>
-            <circle class="d-ponto" cx="117.3" cy="234.8" r="3.2"/>
-            <text class="d-t" x="117.3" y="234.8" dx="-8" dy="2.4" text-anchor="end">Gramado</text>
-            <path class="d-c" d="M210 210 L117.3 234.8"/>
-            <circle class="d-pulso" cx="210" cy="210" r="200"/>
-            <rect class="d-q" x="205" y="205" width="10" height="10"/>
-            <text class="d-t d-t--forte" x="222" y="200">São Miguel · Canela</text>
-            <text class="d-t" x="222" y="212" dy="6">29°21′S  50°49′W</text>
-            <circle class="d-c" cx="386" cy="40" r="16"/>
-            <path class="d-norte" d="M386 26 L392 49 L386 44Z"/>
-            <path class="d-v d-v--fino" d="M386 26 L380 49 L386 44Z"/>
-            <text class="d-t d-t--forte" x="386" y="18" text-anchor="middle">N</text>
-            <text class="d-t" x="14" y="406">Esc. s/e</text>
-            </svg>
-            <figcaption>Planta de situação · raio de atuação</figcaption>
+          <!-- A sede, na coluna da direita: abre como cortina ao entrar, corre
+               dentro da moldura com a rolagem e ganha cor quando assenta. -->
+          <figure class="sede" data-revelar>
+            <div class="sede__moldura">
+              <span class="cota cota--h" aria-hidden="true"><span>Sede · Canela - RS</span></span>
+              <div class="sede__foto">
+                <img src="assets/img/sede.webp" srcset="assets/img/sede-800.webp 800w, assets/img/sede.webp 1400w"
+                     sizes="(max-width: 1100px) 100vw, 40vw" width="1400" height="1766" loading="lazy"
+                     alt="Fachada da sede da São Miguel Engenharia em Canela: madeira, pedra e vidro sob araucárias">
+                <span class="mira" aria-hidden="true"></span>
+              </div>
+            </div>
+            <figcaption class="sede__legenda">
+              <span class="sede__nota">Vila Maggi · Canela - RS</span>
+              <a class="sede__rota" href="https://www.google.com/maps/search/?api=1&amp;query=R.+Maggiruth,+36,+Vila+Maggi,+Canela+-+RS" target="_blank" rel="noopener">Como chegar <span aria-hidden="true">↗</span></a>
+            </figcaption>
           </figure>
         </div>
       </div>
@@ -2132,9 +2080,9 @@
     "@context": "https://schema.org",
     "@type": "ProfessionalService",
     "name": "São Miguel Engenharia",
-    "url": "https://saomiguelengenharia.com.br/sm-claude/",
-    "image": "https://saomiguelengenharia.com.br/sm-claude/assets/img/og.jpg",
-    "logo": "https://saomiguelengenharia.com.br/sm-claude/assets/img/favicon.png",
+    "url": "https://saomiguelengenharia.com.br/",
+    "image": "https://saomiguelengenharia.com.br/assets/img/og.jpg",
+    "logo": "https://saomiguelengenharia.com.br/assets/img/favicon.png",
     "description": "Projetos arquitetônicos, projetos complementares, PPCI, regularização de imóvel e gerenciamento de obras em Canela, Gramado e Serra Gaúcha.",
     "email": "contato@saomiguelengenharia.com.br",
     "telephone": "+55-54-99140-0929",
@@ -2146,6 +2094,7 @@
       "postalCode": "95680-718",
       "addressCountry": "BR"
     },
+    "hasMap": "https://www.google.com/maps/search/?api=1&query=R.+Maggiruth,+36,+Vila+Maggi,+Canela+-+RS",
     "founder": {
       "@type": "Person",
       "name": "Rodrigo Selestrim",
@@ -2161,6 +2110,6 @@
   }
   </script>
 
-  <script src="assets/js/main.js?v=71" defer></script>
+  <script src="assets/js/main.js?v=77" defer></script>
 </body>
 </html>

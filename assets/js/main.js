@@ -289,6 +289,141 @@
      bloco vai de 85% a 10% da tela, para a obra terminar ainda à vista. No
      celular o desenho fica preso no topo e a lista passa por baixo: lá o
      avanço acompanha o bloco inteiro, do topo a 75% ao fim a 35%. */
+  /* Telas maiores que 1440×900 (ultrawide, 4K): a primeira dobra amplia a
+     composição inteira em vez de deixá-la pequena no meio do azul. */
+  function escalarHero() {
+    var hero = document.querySelector('.hero');
+    if (!hero) return;
+    function medir() {
+      var k = window.innerWidth >= 1200
+        ? Math.max(1, Math.min(window.innerWidth / 1440, window.innerHeight / 900))
+        : 1;
+      document.documentElement.style.setProperty('--k', k.toFixed(4));
+    }
+    medir();
+    window.addEventListener('resize', medir);
+  }
+  escalarHero();
+
+  /* Sede: a fração da passagem pela tela move a foto dentro da moldura. */
+  function ligarSede() {
+    var sede = document.querySelector('.sede__foto');
+    if (!sede) return;
+    aoRolar(function () {
+      var r = sede.getBoundingClientRect();
+      var vh = window.innerHeight;
+      if (r.bottom < 0 || r.top > vh) return;
+      var p = limitar((vh - r.top) / (vh + r.height), 0, 1);
+      sede.style.setProperty('--p', p.toFixed(4));
+    });
+  }
+
+  /* Compasso em vista de cima: a ponta seca fica no centro e o compasso gira
+     em torno dela traçando o círculo. A cada volta ele muda a abertura e
+     traça outra medida; as voltas anteriores viram marcação tracejada. As
+     pernas têm comprimento fixo, então a articulação é recalculada a cada
+     quadro e a geometria fica sempre certa. */
+  function ligarCompasso() {
+    var svg = document.querySelector('.compasso');
+    if (!svg) return;
+    var NS = 'http://www.w3.org/2000/svg';
+    var cx = 140, cy = 104, PERNA = 90;
+    var RAIOS = [56, 74, 40, 66, 48];
+    var el = function (s) { return svg.querySelector(s); };
+    var traco = el('.compasso__traco'), raio = el('.compasso__raio'),
+        perna = el('.compasso__perna'), grafite = el('.compasso__grafite'),
+        cabo = el('.compasso__cabo'), eixo = el('.compasso__eixo'),
+        marcas = el('.compasso__marcas');
+    var f = function (n) { return n.toFixed(1); };
+    var suave = function (t) { return t < 0.5 ? 4 * t * t * t : 1 - Math.pow(-2 * t + 2, 3) / 2; };
+
+    function desenhar(r, ang, inicio, varrido) {
+      var ux = Math.cos(ang), uy = Math.sin(ang);
+      var px = cx + r * ux, py = cy + r * uy;
+      var nx = uy, ny = -ux; /* perpendicular, sempre do mesmo lado */
+      var h = Math.sqrt(PERNA * PERNA - (r / 2) * (r / 2));
+      var hx = cx + r / 2 * ux + nx * h, hy = cy + r / 2 * uy + ny * h;
+
+      function lado(ex, ey, cls) {
+        var dx = ex - hx, dy = ey - hy, L = Math.hypot(dx, dy);
+        var ox = -dy / L * 2.4, oy = dx / L * 2.4;
+        var kx = hx + dx * 0.84, ky = hy + dy * 0.84;
+        return 'M' + f(hx + ox) + ' ' + f(hy + oy) + 'L' + f(kx + ox) + ' ' + f(ky + oy) +
+          'M' + f(hx - ox) + ' ' + f(hy - oy) + 'L' + f(kx - ox) + ' ' + f(ky - oy) +
+          'L' + f(kx + ox) + ' ' + f(ky + oy) +
+          (cls ? '' : 'M' + f(kx + ox) + ' ' + f(ky + oy) + 'L' + f(ex) + ' ' + f(ey) + 'L' + f(kx - ox) + ' ' + f(ky - oy));
+      }
+      perna.setAttribute('d', lado(cx, cy, false));
+      var dx = px - hx, dy = py - hy, L = Math.hypot(dx, dy);
+      var ox = -dy / L * 2.4, oy = dx / L * 2.4, kx = hx + dx * 0.84, ky = hy + dy * 0.84;
+      perna.setAttribute('d', perna.getAttribute('d') + lado(px, py, true));
+      grafite.setAttribute('d', 'M' + f(kx + ox) + ' ' + f(ky + oy) + 'L' + f(px) + ' ' + f(py) + 'L' + f(kx - ox) + ' ' + f(ky - oy));
+      eixo.setAttribute('cx', f(hx)); eixo.setAttribute('cy', f(hy));
+      var c1x = hx + nx * 6, c1y = hy + ny * 6, c2x = hx + nx * 18, c2y = hy + ny * 18;
+      cabo.setAttribute('d', 'M' + f(c1x + ux * 2.2) + ' ' + f(c1y + uy * 2.2) + 'L' + f(c2x + ux * 2.2) + ' ' + f(c2y + uy * 2.2) +
+        'L' + f(c2x - ux * 2.2) + ' ' + f(c2y - uy * 2.2) + 'L' + f(c1x - ux * 2.2) + ' ' + f(c1y - uy * 2.2));
+      raio.setAttribute('d', 'M' + cx + ' ' + cy + 'L' + f(px) + ' ' + f(py));
+
+      var d = '';
+      if (varrido > 0) {
+        var passos = Math.max(2, Math.ceil(varrido / 0.05));
+        for (var i = 0; i <= passos; i++) {
+          var a = inicio + varrido * i / passos;
+          d += (i ? 'L' : 'M') + f(cx + r * Math.cos(a)) + ' ' + f(cy + r * Math.sin(a));
+        }
+      }
+      traco.setAttribute('d', d);
+    }
+
+    function marcar(r) {
+      var c = document.createElementNS(NS, 'circle');
+      c.setAttribute('cx', cx); c.setAttribute('cy', cy); c.setAttribute('r', r);
+      marcas.appendChild(c);
+      var todas = marcas.querySelectorAll('circle:not(.esta-saindo)');
+      if (todas.length > 2) {
+        var velha = todas[0];
+        velha.classList.add('esta-saindo');
+        setTimeout(function () { velha.remove(); }, 1300);
+      }
+    }
+
+    var ABRIR = 900, VOLTA = 2600, PAUSA = 500;
+    var CICLO = ABRIR + VOLTA + PAUSA;
+    var indice = 0, rAtual = RAIOS[0], angAtual = -Math.PI / 2 + 0.6;
+    var t0 = null, visivel = false, quadro = null;
+
+    var semMovimento = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+    desenhar(rAtual, angAtual, angAtual, Math.PI * 1.4);
+    if (semMovimento) return;
+
+    function passo(agora) {
+      if (!visivel) { quadro = null; return; }
+      if (t0 === null) t0 = agora;
+      var t = agora - t0;
+      var rAlvo = RAIOS[(indice + 1) % RAIOS.length];
+      var r, varrido = 0, inicio = angAtual;
+      if (t < ABRIR) {
+        r = rAtual + (rAlvo - rAtual) * suave(t / ABRIR);
+        desenhar(r, angAtual, angAtual, 0);
+      } else if (t < ABRIR + VOLTA) {
+        varrido = suave((t - ABRIR) / VOLTA) * Math.PI * 2;
+        desenhar(rAlvo, angAtual + varrido, inicio, varrido);
+      } else if (t < CICLO) {
+        desenhar(rAlvo, angAtual, angAtual, Math.PI * 2);
+      } else {
+        marcar(rAlvo);
+        rAtual = rAlvo; indice++; t0 = agora;
+        desenhar(rAtual, angAtual, angAtual, 0);
+      }
+      quadro = requestAnimationFrame(passo);
+    }
+
+    new IntersectionObserver(function (entradas) {
+      visivel = entradas[0].isIntersecting;
+      if (visivel && !quadro) { t0 = null; quadro = requestAnimationFrame(passo); }
+    }).observe(svg);
+  }
+
   function ligarCronograma() {
     var quadro = document.querySelector('.cronograma');
     if (!quadro) return;
@@ -306,6 +441,28 @@
     var celular = window.matchMedia('(max-width: 720px)');
     var ultimo = -1;
 
+    /* Desktop: o cronograma prende no centro da tela e a rolagem dentro da
+       pista vira o avanço. CURSO é quanto se rola com ele preso. */
+    var pista = quadro.parentElement.classList.contains('cronograma__pista') ? quadro.parentElement : null;
+    var semMovimento = window.matchMedia('(prefers-reduced-motion: reduce)');
+    var CURSO = 1.6;
+    var pino = 0;
+
+    function medirPista() {
+      if (!pista) return;
+      var prender = !celular.matches && !semMovimento.matches;
+      pista.classList.toggle('esta-presa', prender);
+      if (!prender) { pista.style.removeProperty('--pista'); return; }
+      var vh = window.innerHeight;
+      var h = quadro.offsetHeight;
+      pino = Math.max(80, (vh - h) / 2);
+      pista.style.setProperty('--pino', pino + 'px');
+      pista.style.setProperty('--pista', (h + vh * CURSO) + 'px');
+    }
+    medirPista();
+    window.addEventListener('resize', medirPista);
+    window.addEventListener('load', medirPista);
+
     aoRolar(function () {
       var r = quadro.getBoundingClientRect();
       var vh = window.innerHeight;
@@ -313,7 +470,29 @@
 
       var avanco;
       if (celular.matches) {
-        avanco = limitar((vh * 0.75 - r.top) / (vh * 0.4 + r.height), 0, 1);
+        /* Celular: uma etapa por vez. A barra enche enquanto a linha da
+           etapa cruza o meio da tela e só completa quando ela termina de
+           passar; aí começa a próxima. */
+        var linha = vh * 0.62;
+        avanco = 0;
+        etapas.forEach(function (etapa) {
+          var e = etapa.el.getBoundingClientRect();
+          var enchido = limitar((linha - e.top) / e.height, 0, 1);
+          etapa.el.style.setProperty('--enchido', enchido.toFixed(3));
+          etapa.el.classList.toggle('esta-ativa', enchido > 0 && enchido < 1);
+          etapa.el.classList.toggle('esta-feita', enchido >= 1);
+          if (enchido > 0) avanco = Math.max(avanco, etapa.inicio + enchido * (etapa.fim - etapa.inicio));
+        });
+        quadro.style.setProperty('--avanco', avanco.toFixed(4));
+        fases.forEach(function (fase) {
+          fase.el.classList.toggle('esta-ativa', avanco >= fase.de && avanco < fase.ate);
+        });
+        if (leitura) leitura.textContent = Math.round(avanco * 100) + '%';
+        return;
+      } else if (pista && pista.classList.contains('esta-presa')) {
+        /* Folga nas pontas: prende, respira, avança, respira, solta. */
+        var bruto = (pino - pista.getBoundingClientRect().top) / (vh * CURSO);
+        avanco = limitar((bruto - 0.08) / 0.84, 0, 1);
       } else {
         avanco = limitar((vh * 0.85 - r.top) / (vh * 0.75), 0, 1);
       }
@@ -577,6 +756,8 @@
 
     ligarBarra();
     ligarCronograma();
+    ligarSede();
+    ligarCompasso();
     ligarVitrine();
     ligarPrevia();
     ligarMira();
